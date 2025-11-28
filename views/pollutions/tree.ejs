@@ -1,0 +1,30 @@
+
+<body>
+    <div class="tree-container">
+    <h2>Tree Requirement</h2>
+
+<form action="/pollutions/tree" method="get">
+  <input
+    type="text"
+    name="place"
+    placeholder="Search place..."
+    required
+    class="form-control"
+  />
+  <button type="submit" class="btn btn-success mt-3">Search</button>
+</form>
+
+<hr/>
+    <% if (result) { %>
+  <% if (result.error) { %>
+    <p style="color: red;"><%= result.error %></p>
+  <% } else { %>
+    <h3>Results for <%= result.place %></h3>
+    <p>CO₂ Level: <b><%= result.co2 %></b></p>
+    <p>Air Quality: <b><%= result.airQuality %></b></p>
+    <p>Trees Required: 🌳 <b><%= result.treesRequired %> Trees</b></p>
+  <% } %>
+<% } %>
+
+    </div>    
+</body>

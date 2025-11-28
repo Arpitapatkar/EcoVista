@@ -1,0 +1,38 @@
+  <style>
+    body {
+      background: linear-gradient(to bottom, #e8f5e9, #ffffff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+    }
+    .thank-box {
+      background: white;
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+    }
+    .thank-icon {
+      font-size: 4rem;
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="thank-box">
+    <div class="thank-icon">✅</div>
+    <h2 class="fw-bold text-success">Thank You for Your Feedback!</h2>
+    <p class="text-muted mt-3">We truly value your thoughts and will use them to make EcoVista even better.</p>
+    <p class="mt-4"><em>Redirecting to feedback list...</em></p>
+  </div>
+
+  <script>
+    setTimeout(() => {
+      window.location.href = "<%= redirectUrl %>";
+    }, 2000); // Redirect after 2 seconds
+  </script>
+</body>

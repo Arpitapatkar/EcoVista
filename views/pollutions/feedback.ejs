@@ -1,0 +1,140 @@
+<style> 
+  .form-label {
+      font-weight: 600;
+      color: #333;
+    }
+    
+  .form-control {
+      border-radius: 10px;
+      border: 1px solid #c8e6c9;
+      padding: 12px 15px;
+      transition: 0.2s ease-in-out;
+    }
+
+    .form-control:focus {
+      border-color: #66bb6a;
+      box-shadow: 0 0 0 0.2rem rgba(102, 187, 106, 0.25);
+    }
+
+    .btn-success {
+      background-color: #2e7d32;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 30px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-success:hover {
+      background-color: #1b5e20;
+      transform: scale(1.05);
+    }
+
+    .btn-outline-success:hover {
+      background-color: #2e7d32;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .btn-outline-success {
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+  .btn-outline-primary{
+       border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-outline-primary:hover{
+        transform: scale(1.05);
+    }
+  
+    .alert {
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    footer a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+<body>
+  <div class="feedback-container mt-5 mb-5">
+    <div class="feedback-header text-center mb-4">
+      <h1>We Value Your Feedback</h1>
+      <p>Your voice helps us make <strong>EcoVista</strong> better and greener</p>
+    </div>
+
+    <!-- Display success/error message -->
+    <% if (message) { %>
+      <div class="alert alert-info text-center mb-4"><%= message %></div>
+    <% } %>
+
+    <!-- Feedback Form -->
+    <form action="/pollutions/feedback" method="POST">
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="Enter your email address"
+          required
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="message" class="form-label">Your Feedback</label>
+        <textarea
+          class="form-control"
+          id="message"
+          name="message"
+          rows="6"
+          placeholder="Write your feedback here..."
+          required
+        ></textarea>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-success btn-lg">
+          Submit  
+        </button>
+      </div>
+    </form>
+    
+     <div class="text-center mt-4">
+    <a href="/pollutions/feedbacks" class="btn btn-outline-primary btn-lg  mt-3 ">
+  <i class="bi bi-card-list"></i> View Feedbacks
+</a>
+  </div>
+  </div>
+</body>

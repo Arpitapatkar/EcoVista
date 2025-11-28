@@ -1,0 +1,287 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100vw;
+  background-image: url('/images/background.jpg');
+  background-size: cover; 
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  background-color: #f5f5f5; 
+  font-family: Arial, sans-serif;
+}
+
+
+/* Header remains unchanged */
+.header {
+  padding: 45px 0 10px 36px;
+  color: #084c1e;
+  background: rgba(255,255,255,0.06);
+}
+.header h1 {
+  margin: 0;
+  font-size: 2.5em;
+  color: #0b5e30;
+}
+.header p {
+  margin: 7px 0 0;
+  font-size: 1.22em;
+}
+
+/* Make sure the .container takes full height & centers .features vertically */
+.container {
+  width: 100vw;
+  min-height: 80vh; /* Ensures space for background & centering */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 15px;
+}
+
+/* Card grid: 3 in the first row, rest in the second row */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(250px, auto);
+  gap: 40px;
+  justify-items: center;
+  align-items: center;
+  width: 900px; /* 3 cards * 260px + gaps, adjust as needed */
+  max-width: 98vw;
+  margin-top: 10px;
+}
+
+/* Put all cards in .features, but use nth-child selectors for manual layout if needed: 
+   (for exactly 5 cards, this puts last two in second row, centered)
+*/
+.features > .card:nth-child(n+4) {
+  grid-column: span 1;
+  grid-row: 2;
+}
+
+/* Card styles */
+.card {
+  background-color: rgba(255, 255, 255, 0.67);
+  border-radius: 16px;
+  padding: 20px 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  text-align: center;
+  width: 260px; /* Card width */
+  min-width: 220px;
+  max-width: 260px;
+  min-height: 240px;
+  transition: background-color 0.3s, transform 0.3s;
+  cursor: pointer;
+  margin: 0; /* Grid manages spacing */
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+/* Responsive: single column on mobile/tablet */
+@media (max-width: 950px) {
+  .features {
+    grid-template-columns: 1fr;
+    width: 98vw;
+    gap: 30px;
+    justify-items: center;
+  }
+  .card {
+    max-width: 95vw;
+    width: 95vw;
+  }
+}
+
+/* Optional: smooth hover effect */
+.card:hover {
+  background-color: #f0e6d2;
+  transform: translateY(-10px) scale(1.04);
+}
+
+/* feedback */
+.feedback-container {
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 40px 50px;
+      max-width: 700px;
+      width: 100%;
+      transition: transform 0.3s ease;
+      
+    }
+
+ .feedback-container:hover {
+      transform: translatex(-5px);
+    }
+
+    .feedback-header h1 {
+      font-weight: 700;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .feedback-header p {
+      color: #555;
+      font-size: 1rem;
+    }
+    
+  
+
+    
+/* Full-screen eco background */
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('/images/eco-bg.jpg') no-repeat center center/cover;
+  backdrop-filter: blur(3px);
+}
+
+.login-card {
+  background-color: #fffaf3; /* soft cream shade */
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 2.8rem;
+  width: 450px;             /* increased from 380px → 450px */
+  max-width: 90%;
+  transition: all 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* Make heading fit nicely */
+.login-card h2 {
+  font-size: 1.8rem;        /* slightly smaller to balance */
+  white-space: nowrap;      /* prevent text from wrapping */
+}
+
+/* Input fields */
+.form-control {
+  border-radius: 10px;
+  padding: 10px 15px;
+  border: 1px solid #d9d9d9;
+  font-size: 1rem;
+}
+
+.form-control:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.2);
+}
+
+/* Button */
+.btn-success {
+  background-color: #2e7d32;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 1.1rem;
+}
+
+.btn-success:hover {
+  background-color: #388e3c;
+}
+
+/* login form  by vanshika  */
+
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('/images/eco-bg.jpg') no-repeat center center/cover;
+  backdrop-filter: blur(3px);
+  padding: 20px; /* ensures spacing on small screens */
+}
+
+.login-card {
+  background-color: #fffaf3;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 2.8rem;
+  width: 450px;
+  max-width: 90%;
+  transition: all 0.3s ease;
+}
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+}
+.login-card h2 {
+  font-size: 1.8rem;
+  white-space: nowrap;
+}
+
+/* Input fields */
+.form-control {
+  border-radius: 10px;
+  padding: 10px 15px;
+  border: 1px solid #d9d9d9;
+  font-size: 1rem;
+}
+.form-control:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.2);
+}
+
+/* Button */
+.btn-success {
+  background-color: #2e7d32;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 1.1rem;
+}
+.btn-success:hover {
+  background-color: #388e3c;
+}
+
+/* ============ RESPONSIVE FIXES ============ */
+@media (max-width: 950px) {
+  .features {
+    grid-template-columns: 1fr;
+    width: 98vw;
+    gap: 30px;
+  }
+  .card {
+    max-width: 95vw;
+    width: 95vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    width: 100%;
+    max-width: 95%;
+    padding: 2rem;
+  }
+  .login-card h2 {
+    font-size: 1.5rem;
+    white-space: normal; /* allow wrapping on small screens */
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+  }
+  .form-control {
+    font-size: 0.95rem;
+    padding: 8px 12px;
+  }
+  .btn-success {
+    font-size: 1rem;
+    padding: 8px;
+  }
+}

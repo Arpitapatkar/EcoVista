@@ -1,0 +1,61 @@
+
+  <style>
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      padding: 50px;
+    }
+    .feedback-card {
+    background-color:aliceblue;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feedback-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .feedback-header {
+      color: #2e7d32;
+    }
+    .container h1 {
+      color: #1b5e20;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+    .search-bar {
+      max-width: 500px;
+      margin: 0 auto 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center"> User Feedback</h1>
+
+    
+
+    <% if (feedbacks.length === 0) { %>
+      <p class="text-center text-muted">No feedbacks yet. Be the first to share your thoughts!</p>
+    <% } else { %>
+      <div class="row">
+        <% feedbacks.forEach(fb => { %>
+          <div class="col-md-4 mb-4">
+            <div class="card feedback-card">
+              <div class="card-body ml-3">
+                <h5 class="card-title feedback-header"><%= fb.name %></h5>
+                <h6 class="card-subtitle mb-2 text-muted"><%= fb.email %></h6>
+                <p class="card-text mt-3"><%= fb.message %></p>
+                <small class="text-muted">Submitted on: <%= fb.createdAt.toDateString() %></small>
+                 <form action="/pollutions/feedbacks/<%= fb._id %>?_method=DELETE" method="POST" class="mt-3">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
